@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Producción">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='62' font-family='monospace' font-size='52' font-weight='800' fill='%23a3e635' text-anchor='middle'%3E%E2%86%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzBhMGEwYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNjAlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9Ijk2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYTNlNjM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7ihpE8L3RleHQ+PC9zdmc+">
+<title>Producción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+color-scheme: dark;
+–bg: #09090b;
+–bg-elev: rgba(24,24,27,0.4);
+–bg-elev-strong: rgba(24,24,27,0.6);
+–border: #27272a;
+–border-soft: rgba(39,39,42,0.8);
+–text: #f4f4f5;
+–muted: #71717a;
+–dim: #52525b;
+–very-dim: #3f3f46;
+–darkest: #18181b;
+–lime: #a3e635;
+–lime-soft: #bef264;
+–lime-deep: #65a30d;
+–cyan: #22d3ee;
+–cyan-soft: #67e8f9;
+–amber: #fbbf24;
+–red: #ef4444;
+}
+
+html {
+background-color: #09090b;
+}
+
+body {
+background-color: #09090b;
+color: #f4f4f5;
+font-family: ‘JetBrains Mono’, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+font-size: 14px;
+line-height: 1.5;
+-webkit-tap-highlight-color: transparent;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+min-height: 100vh;
+min-height: 100dvh;
+padding-top: 320px;
+padding-bottom: 130px;
+padding-bottom: calc(130px + env(safe-area-inset-bottom));
+overflow-x: hidden;
+background-image:
+linear-gradient(rgba(163,230,53,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(163,230,53,0.05) 1px, transparent 1px);
+background-size: 28px 28px;
+}
+
+#app {
+background-color: #09090b;
+background-image:
+linear-gradient(rgba(163,230,53,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(163,230,53,0.05) 1px, transparent 1px);
+background-size: 28px 28px;
+min-height: 100vh;
+min-height: 100dvh;
+}
+
+.top-fixed {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 15;
+background-color: #09090b;
+background-image:
+linear-gradient(rgba(163,230,53,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(163,230,53,0.05) 1px, transparent 1px);
+background-size: 28px 28px;
+padding-top: env(safe-area-inset-top);
+border-bottom: 1px solid var(–border);
+box-shadow: 0 8px 24px -8px rgba(0,0,0,0.6);
+}
+.top-inner {
+padding: 16px 16px 12px;
+max-width: 480px;
+margin: 0 auto;
+}
+
+input, button { font-family: inherit; font-size: inherit; }
+input { font-feature-settings: “tnum”; font-variant-numeric: tabular-nums; }
+button { background: none; border: none; color: inherit; cursor: pointer; }
+
+.display { font-family: ‘Bricolage Grotesque’, system-ui, sans-serif; letter-spacing: -0.03em; }
+
+.container {
+padding: 12px 16px 8px;
+max-width: 480px;
+margin: 0 auto;
+}
+
+/* ─── Header ─── */
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.brand-tag { font-size: 10px; color: rgba(132,204,22,0.7); text-transform: uppercase; letter-spacing: 0.25em; font-weight: 800; }
+.date-line { color: var(–muted); font-size: 12px; margin-top: 2px; text-transform: capitalize; }
+.header-actions { display: flex; gap: 14px; align-items: center; }
+.header-btn {
+color: var(–dim); font-size: 10px; text-transform: uppercase;
+letter-spacing: 0.2em; font-weight: 800; transition: color 0.2s;
+display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+}
+.header-btn:hover, .header-btn:active { color: var(–cyan); }
+.header-btn.danger:hover, .header-btn.danger:active { color: var(–red); }
+.header-btn svg { width: 11px; height: 11px; }
+
+/* ─── Workday progress ─── */
+.workday {
+margin-bottom: 16px;
+}
+.workday-labels {
+display: flex; justify-content: space-between;
+font-size: 9px; color: var(–dim);
+margin-bottom: 6px;
+text-transform: uppercase; letter-spacing: 0.15em;
+}
+.workday-now { color: rgba(132,204,22,0.8); }
+.workday-bar {
+height: 4px; background: var(–darkest);
+border-radius: 999px; overflow: hidden;
+position: relative;
+}
+.workday-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–lime), var(–cyan));
+transition: width 1s ease;
+}
+
+/* ─── Counter ─── */
+.counter-wrap { text-align: center; margin-bottom: 12px; }
+.counter-label {
+font-size: 10px; color: var(–muted);
+text-transform: uppercase; letter-spacing: 0.3em;
+margin-bottom: 4px; font-weight: 800;
+}
+.counter-num {
+font-size: 88px; font-weight: 800;
+color: var(–lime); line-height: 1;
+text-shadow: 0 0 18px rgba(163,230,53,0.45), 0 0 4px rgba(163,230,53,0.8);
+}
+.counter-meta {
+display: flex; align-items: center; justify-content: center;
+gap: 12px; margin-top: 8px;
+}
+.counter-meta-item { color: var(–muted); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.counter-meta .made-num { color: var(–lime-soft); font-weight: 800; }
+.counter-meta .target-num { color: var(–cyan-soft); font-weight: 800; }
+.counter-meta .meta-tag { color: var(–dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+.counter-meta .meta-up { color: var(–very-dim); }
+.counter-meta-divider { width: 1px; height: 12px; background: var(–border); }
+.counter-meta svg { width: 12px; height: 12px; color: var(–cyan); }
+
+@keyframes pulseGrow {
+0% { transform: scale(1); filter: brightness(1); }
+35% { transform: scale(1.08); filter: brightness(1.4); }
+100% { transform: scale(1); filter: brightness(1); }
+}
+.pulse-grow { animation: pulseGrow 0.55s cubic-bezier(.2,.7,.3,1.4); }
+
+/* ─── Stats grid ─── */
+.stats {
+display: grid; grid-template-columns: 1fr 1fr 1fr;
+gap: 8px; margin: 14px 0 0;
+}
+.stat-box {
+background: var(–bg-elev);
+backdrop-filter: blur(4px);
+border: 1px solid var(–border-soft);
+border-radius: 12px; padding: 10px;
+position: relative; overflow: hidden;
+}
+.stat-box.cyan  { border-color: rgba(22,78,99,0.6); }
+.stat-box.lime  { border-color: rgba(63,98,18,0.6); }
+.stat-box.amber { border-color: rgba(120,53,15,0.6); }
+.stat-box.highlight { box-shadow: 0 0 0 1px rgba(34,211,238,0.4); }
+.stat-label {
+font-size: 9px; color: var(–muted);
+text-transform: uppercase; letter-spacing: 0.15em;
+font-weight: 800; margin-bottom: 6px;
+display: flex; align-items: center; gap: 4px;
+}
+.stat-label svg { width: 11px; height: 11px; }
+.stat-box.cyan .stat-label svg  { color: var(–cyan); }
+.stat-box.lime .stat-label svg  { color: var(–lime); }
+.stat-box.amber .stat-label svg { color: var(–amber); }
+.stat-value {
+font-size: 22px; font-weight: 800; line-height: 1;
+}
+.stat-box.cyan  .stat-value { color: var(–cyan-soft);  text-shadow: 0 0 14px rgba(34,211,238,0.5); }
+.stat-box.lime  .stat-value { color: var(–lime-soft);  text-shadow: 0 0 14px rgba(163,230,53,0.45); }
+.stat-box.amber .stat-value { color: #fcd34d; text-shadow: 0 0 14px rgba(251,191,36,0.4); }
+.stat-unit {
+font-size: 9px; color: var(–very-dim);
+text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+}
+
+/* ─── Charts ─── */
+.chart-card {
+background: rgba(24,24,27,0.3);
+border: 1px solid var(–border-soft);
+border-radius: 16px; padding: 12px 8px 12px 12px;
+margin-bottom: 16px;
+}
+.chart-header {
+display: flex; align-items: baseline; gap: 8px;
+padding: 0 4px; margin-bottom: 8px;
+}
+.chart-title {
+font-size: 11px; font-weight: 800;
+text-transform: uppercase; letter-spacing: 0.25em;
+}
+.chart-title.lime { color: var(–lime); }
+.chart-title.cyan { color: var(–cyan); }
+.chart-subtitle {
+font-size: 9px; color: var(–very-dim);
+text-transform: uppercase; letter-spacing: 0.1em;
+}
+.chart-svg { width: 100%; display: block; }
+.chart-empty {
+display: flex; align-items: center; justify-content: center;
+font-size: 11px; color: var(–very-dim);
+height: 100px;
+}
+
+/* ─── History ─── */
+.history-section { margin-top: 24px; margin-bottom: 16px; }
+.history-header {
+display: flex; align-items: center; justify-content: space-between;
+margin-bottom: 12px;
+}
+.history-label {
+display: flex; align-items: center; gap: 6px;
+font-size: 10px; color: var(–muted);
+text-transform: uppercase; letter-spacing: 0.25em;
+font-weight: 800;
+}
+.history-label svg { width: 12px; height: 12px; }
+.history-hint { font-size: 10px; color: var(–very-dim); }
+.history-empty {
+text-align: center; padding: 24px;
+border: 1px dashed var(–border);
+border-radius: 12px;
+color: var(–very-dim); font-size: 12px;
+}
+.history-list { display: flex; flex-direction: column; gap: 6px; }
+.history-item {
+display: flex; align-items: center; justify-content: space-between;
+width: 100%; text-align: left;
+background: rgba(24,24,27,0.6);
+border: 1px solid var(–border-soft);
+border-radius: 12px; padding: 8px 12px;
+transition: background 0.15s;
+}
+.history-item:active { background: rgba(127,29,29,0.4); }
+.history-left { display: flex; align-items: center; gap: 12px; }
+.history-time { font-size: 10px; color: var(–dim); width: 40px; }
+.history-count { color: var(–lime); font-weight: 800; font-size: 14px; }
+.history-delta { font-size: 10px; color: var(–very-dim); }
+.history-delta .delta-pos { color: var(–cyan); }
+.history-delta .delta-zero { color: var(–very-dim); }
+.history-delta .delta-sep { color: var(–very-dim); }
+.history-trash { width: 12px; height: 12px; color: var(–very-dim); transition: color 0.15s; }
+.history-item:active .history-trash { color: var(–red); }
+
+/* ─── Bottom input ─── */
+.input-bar {
+position: fixed; bottom: 0; left: 0; right: 0;
+background: rgba(9,9,11,0.95);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-top: 1px solid var(–border);
+padding: 8px 12px 20px;
+padding-bottom: calc(20px + env(safe-area-inset-bottom));
+z-index: 20;
+}
+.time-chip-row {
+display: flex; align-items: center; justify-content: space-between;
+margin-bottom: 8px; padding: 0 4px; height: 24px;
+}
+.time-chip {
+display: inline-flex; align-items: center; gap: 6px;
+font-size: 10px; color: var(–muted);
+text-transform: uppercase; letter-spacing: 0.15em;
+transition: color 0.15s;
+}
+.time-chip:hover, .time-chip:active { color: var(–lime); }
+.time-chip svg { width: 11px; height: 11px; }
+.time-chip .now-label { color: rgba(163,230,53,0.8); }
+.time-chip .edit-tag { color: var(–very-dim); }
+.time-editor {
+display: flex; align-items: center; gap: 6px;
+}
+.time-editor svg { width: 11px; height: 11px; color: var(–lime); }
+.time-input {
+width: 44px; background: var(–darkest);
+border: 1px solid #3f3f46;
+border-radius: 6px; padding: 4px 4px;
+font-size: 16px; font-weight: 800;
+color: var(–lime); text-align: center;
+outline: none;
+}
+.time-input:focus { border-color: var(–lime); }
+.time-sep { color: var(–muted); font-size: 12px; }
+.time-cancel {
+font-size: 9px; color: var(–muted);
+text-transform: uppercase; letter-spacing: 0.15em;
+margin-left: 4px;
+}
+.input-row { display: flex; gap: 8px; }
+.num-input {
+flex: 1; background: var(–darkest);
+border: 2px solid var(–border);
+border-radius: 16px; padding: 16px 20px;
+font-size: 24px; font-weight: 800;
+color: var(–lime);
+outline: none;
+caret-color: var(–lime);
+font-feature-settings: “tnum”;
+font-variant-numeric: tabular-nums;
+}
+.num-input::placeholder {
+color: var(–very-dim); font-size: 16px; font-weight: 500;
+}
+.num-input:focus { border-color: var(–lime); }
+.tap-btn {
+background: var(–lime); color: #09090b;
+font-weight: 800; text-transform: uppercase;
+letter-spacing: 0.15em; font-size: 14px;
+padding: 0 24px; border-radius: 16px;
+transition: transform 0.1s;
+min-width: 78px;
+}
+.tap-btn:active { transform: scale(0.95); }
+.tap-btn:disabled { background: var(–darkest); color: var(–dim); cursor: default; }
+
+@keyframes glowPulse {
+0%, 100% { box-shadow: 0 0 12px rgba(163,230,53,0.4), inset 0 0 0 1px rgba(163,230,53,0.5); }
+50% { box-shadow: 0 0 28px rgba(163,230,53,0.7), inset 0 0 0 1px rgba(163,230,53,0.7); }
+}
+.tap-btn.active { animation: glowPulse 2.2s ease-in-out infinite; }
+
+/* ─── SVG chart styles ─── */
+.chart-svg .grid-line { stroke: var(–border); stroke-dasharray: 2 4; stroke-width: 1; }
+.chart-svg .axis-line { stroke: var(–border); }
+.chart-svg .axis-label { fill: var(–muted); font-size: 9px; font-family: ‘JetBrains Mono’, monospace; }
+.chart-svg .now-line { stroke: var(–lime); stroke-dasharray: 3 3; stroke-opacity: 0.5; stroke-width: 1; }
+.chart-svg .ref-line { stroke: var(–muted); stroke-dasharray: 2 3; stroke-opacity: 0.6; stroke-width: 1; }
+.chart-svg .ref-label { fill: var(–muted); font-size: 9px; font-family: ‘JetBrains Mono’, monospace; }
+.chart-svg .lime-line { stroke: var(–lime); stroke-width: 2.5; fill: none; }
+.chart-svg .lime-area { fill: url(#limeGradient); }
+.chart-svg .lime-dot { fill: var(–lime); stroke: #0a0a0a; stroke-width: 1.5; }
+.chart-svg .cyan-line { stroke: var(–cyan); stroke-width: 2.5; fill: none; }
+.chart-svg .cyan-dot { fill: var(–cyan); stroke: #0a0a0a; stroke-width: 1.5; }
+
+/* ─── Date row ─── */
+.date-row {
+display: flex; align-items: center; justify-content: center;
+gap: 4px; margin-bottom: 14px;
+}
+.date-arrow {
+width: 34px; height: 34px;
+border-radius: 8px;
+display: inline-flex; align-items: center; justify-content: center;
+color: var(–muted);
+transition: background 0.15s, color 0.15s;
+flex-shrink: 0;
+}
+.date-arrow:active { background: var(–darkest); color: var(–lime); }
+.date-arrow svg { width: 14px; height: 14px; }
+.date-display {
+font-size: 13px;
+color: var(–text);
+padding: 6px 16px;
+border-radius: 8px;
+text-transform: capitalize;
+font-weight: 500;
+transition: background 0.15s;
+white-space: nowrap;
+}
+.date-display:active { background: var(–darkest); }
+.date-display.is-today { color: var(–lime); }
+.date-picker-input {
+position: fixed;
+left: 50%; top: 50%;
+width: 1px; height: 1px;
+opacity: 0; pointer-events: none;
+border: 0; padding: 0;
+}
+
+/* ─── Modal ─── */
+.modal-overlay {
+position: fixed; inset: 0;
+background: rgba(0,0,0,0.75);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+z-index: 100;
+display: flex; align-items: center; justify-content: center;
+padding: 24px;
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+background: var(–darkest);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 22px 20px 16px;
+max-width: 320px; width: 100%;
+box-shadow: 0 24px 48px -12px rgba(0,0,0,0.8);
+}
+.modal-msg {
+color: var(–text);
+font-size: 14px;
+text-align: center;
+margin-bottom: 18px;
+line-height: 1.4;
+}
+.modal-actions {
+display: flex; gap: 8px;
+}
+.modal-btn {
+flex: 1;
+padding: 12px;
+border-radius: 12px;
+font-size: 11px;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.15em;
+transition: transform 0.1s;
+}
+.modal-btn:active { transform: scale(0.96); }
+.modal-cancel {
+background: var(–border);
+color: var(–text);
+}
+.modal-confirm {
+background: var(–red);
+color: white;
+}
+.modal-confirm.non-destructive {
+background: var(–lime);
+color: #09090b;
+}
+
+/* ─── Start workday CTA ─── */
+.start-workday {
+background: linear-gradient(135deg, rgba(163,230,53,0.12), rgba(34,211,238,0.08));
+border: 1px solid rgba(163,230,53,0.3);
+border-radius: 16px;
+padding: 20px 18px;
+margin-bottom: 16px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.start-workday-tag {
+font-size: 9px; color: rgba(163,230,53,0.7);
+text-transform: uppercase; letter-spacing: 0.25em;
+font-weight: 800; margin-bottom: 6px;
+}
+.start-workday-title {
+font-size: 22px; color: var(–lime);
+font-weight: 800; letter-spacing: -0.02em;
+margin-bottom: 4px;
+font-family: ‘Bricolage Grotesque’, system-ui, sans-serif;
+}
+.start-workday-sub {
+font-size: 11px; color: var(–muted);
+margin-bottom: 14px;
+}
+.start-workday-sub b { color: var(–lime-soft); font-weight: 800; }
+.start-workday-btn {
+background: var(–lime); color: #09090b;
+font-weight: 800; text-transform: uppercase;
+letter-spacing: 0.2em; font-size: 12px;
+padding: 12px 28px; border-radius: 12px;
+transition: transform 0.1s;
+display: inline-flex; align-items: center; gap: 8px;
+}
+.start-workday-btn:active { transform: scale(0.96); }
+.start-workday-btn svg { width: 14px; height: 14px; }
+
+/* ─── Data actions (CSV import/export) ─── */
+.data-actions {
+display: flex; gap: 8px;
+margin-top: 24px; margin-bottom: 8px;
+}
+.data-btn {
+flex: 1;
+background: var(–bg-elev);
+border: 1px solid var(–border-soft);
+color: var(–muted);
+padding: 11px;
+border-radius: 12px;
+font-size: 10px;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.2em;
+transition: color 0.15s, border-color 0.15s;
+display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.data-btn:active { color: var(–lime); border-color: var(–lime-deep); }
+.data-btn svg { width: 12px; height: 12px; }
+
+.csv-input {
+position: absolute;
+width: 1px; height: 1px;
+opacity: 0; pointer-events: none;
+left: -9999px;
+}
+
+/* ─── Multi-day chart extras ─── */
+.chart-svg .day-sep { stroke: rgba(39,39,42,0.6); stroke-dasharray: 2 3; stroke-width: 1; }
+.chart-svg .day-label { fill: var(–dim); font-size: 8px; font-family: ‘JetBrains Mono’, monospace; text-transform: uppercase; letter-spacing: 0.05em; }
+.chart-svg .day-label.is-today { fill: var(–lime); font-weight: 700; }
+.chart-svg .current-day-bg { fill: rgba(163,230,53,0.04); }
+.chart-svg .milestone-dot { fill: var(–lime-soft); stroke: #0a0a0a; stroke-width: 1.5; }
+</style>
+
+</head>
+<body>
+
+<div id="app">
+  <div class="top-fixed" id="topFixed">
+    <div class="top-inner" id="topInner"></div>
+  </div>
+
+  <div class="container" id="page"></div>
+
+  <div class="input-bar" id="inputBar">
+    <div id="time-chip-row" class="time-chip-row"></div>
+    <div class="input-row">
+      <input id="numInput" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Contador inicial...">
+      <button id="submitBtn" class="tap-btn" disabled>TAP</button>
+    </div>
+  </div>
+
+  <input type="date" id="datePicker" class="date-picker-input">
+  <input type="file" id="csvInput" class="csv-input" accept=".csv,text/csv">
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-msg" id="modalMsg"></div>
+      <div class="modal-actions">
+        <button class="modal-btn modal-cancel" data-action="modal-cancel">Cancelar</button>
+        <button class="modal-btn modal-confirm" data-action="modal-confirm">Borrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ─── Constants ──────────────────────────────────────────
+const WORK_START = 8;
+const WORK_END = 20;
+
+const ICONS = {
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  trending: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  chevronLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevronRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+};
+
+// ─── Helpers ────────────────────────────────────────────
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const formatHHMM = (ts) => {
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+};
+const hoursDecimal = (ts) => {
+  const d = new Date(ts);
+  return d.getHours() + d.getMinutes()/60 + d.getSeconds()/3600;
+};
+const formatHourTick = (h) => {
+  const hh = Math.floor(h);
+  const mm = Math.round((h - hh) * 60);
+  return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+};
+const buildTimestamp = (dateStr, hh, mm) => {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setHours(hh, mm, 0, 0);
+  return d.getTime();
+};
+const formatSecPerUnit = (s) => {
+  if (!s || !isFinite(s)) return '—';
+  if (s < 60) return `${s.toFixed(1)}s`;
+  const m = Math.floor(s / 60);
+  const sec = Math.round(s % 60);
+  return `${m}m${String(sec).padStart(2,'0')}`;
+};
+const niceNum = (range) => {
+  if (range <= 0) return 1;
+  const exp = Math.floor(Math.log10(range));
+  const f = range / Math.pow(10, exp);
+  let nf;
+  if (f < 1.5) nf = 1;
+  else if (f < 3) nf = 2;
+  else if (f < 7) nf = 5;
+  else nf = 10;
+  return nf * Math.pow(10, exp);
+};
+const niceTicks = (min, max, count = 4) => {
+  const step = niceNum((max - min) / Math.max(1, count - 1));
+  const start = Math.ceil(min / step) * step;
+  const ticks = [];
+  for (let v = start; v <= max + 0.0001; v += step) ticks.push(Math.round(v));
+  return ticks;
+};
+const escapeHTML = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ─── State ──────────────────────────────────────────────
+const state = {
+  date: todayStr(),
+  entries: [],
+  now: Date.now(),
+  pulse: false,
+  editTime: false,
+  customH: '',
+  customM: ''
+};
+
+// ─── Storage ────────────────────────────────────────────
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(`day:${state.date}`);
+    state.entries = raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    state.entries = [];
+  }
+}
+function persist() {
+  try {
+    localStorage.setItem(`day:${state.date}`, JSON.stringify(state.entries));
+  } catch (e) { /* quota maybe */ }
+}
+
+// ─── Stats ──────────────────────────────────────────────
+function computeStats() {
+  if (state.entries.length === 0) return null;
+  const sorted = [...state.entries].sort((a,b) => a.time - b.time);
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
+  const made = last.count - first.count;
+  const elapsedH = (last.time - first.time) / 3600000;
+  const avgSpeed = elapsedH > 0 ? made / elapsedH : 0;
+
+  let lastSpeed = avgSpeed;
+  if (sorted.length >= 2) {
+    const a = sorted[sorted.length - 2];
+    const b = sorted[sorted.length - 1];
+    const dh = (b.time - a.time) / 3600000;
+    lastSpeed = dh > 0 ? (b.count - a.count) / dh : 0;
+  }
+  const secPerUnit = avgSpeed > 0 ? 3600 / avgSpeed : 0;
+
+  const endOfDay = new Date(state.date + 'T00:00:00');
+  endOfDay.setHours(WORK_END, 0, 0, 0);
+  const remainingH = Math.max(0, (endOfDay.getTime() - state.now) / 3600000);
+  const predicted = Math.round(last.count + avgSpeed * remainingH);
+
+  return { count: last.count, made, avgSpeed, lastSpeed, secPerUnit, predicted };
+}
+
+function speedTier(stats) {
+  if (!stats) return 0;
+  if (stats.lastSpeed >= stats.avgSpeed * 1.15) return 2;
+  if (stats.lastSpeed >= stats.avgSpeed * 0.85) return 1;
+  return 0;
+}
+
+// ─── Helpers: all days from storage ─────────────────────
+function getAllDays() {
+  const days = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith('day:')) continue;
+    const date = key.slice(4);
+    try {
+      const entries = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(entries) && entries.length > 0) {
+        days.push({ date, entries: entries.slice().sort((a,b) => a.time - b.time) });
+      }
+    } catch (e) { /* skip corrupt */ }
+  }
+  return days.sort((a,b) => a.date.localeCompare(b.date));
+}
+
+function findPrevDayLastCount() {
+  const allDays = getAllDays();
+  const today = todayStr();
+  for (let i = allDays.length - 1; i >= 0; i--) {
+    if (allDays[i].date < today && allDays[i].entries.length > 0) {
+      return allDays[i].entries[allDays[i].entries.length - 1].count;
+    }
+  }
+  return null;
+}
+
+// ─── Charts (SVG) ───────────────────────────────────────
+function renderCumulativeChart() {
+  const allDays = getAllDays();
+  // Make sure current day's in-memory state is reflected (user may have just added entry)
+  if (state.entries.length > 0) {
+    const idx = allDays.findIndex(d => d.date === state.date);
+    if (idx >= 0) {
+      allDays[idx] = { date: state.date, entries: state.entries.slice().sort((a,b) => a.time - b.time) };
+    } else {
+      allDays.push({ date: state.date, entries: state.entries.slice().sort((a,b) => a.time - b.time) });
+      allDays.sort((a,b) => a.date.localeCompare(b.date));
+    }
+  }
+
+  const W = 360, H = 180;
+  const P = { top: 12, right: 14, bottom: 30, left: 42 };
+  const innerW = W - P.left - P.right;
+  const innerH = H - P.top - P.bottom;
+
+  if (allDays.length === 0) {
+    return `<div class="chart-empty">Sin actividad todavía</div>`;
+  }
+
+  const dayWidth = innerW / allDays.length;
+  const today = todayStr();
+
+  // Build all points with virtual X
+  const points = [];
+  allDays.forEach((day, dayIdx) => {
+    const baseX = P.left + dayIdx * dayWidth;
+    day.entries.forEach((e, entryIdx) => {
+      const h = hoursDecimal(e.time);
+      const offset = ((Math.max(WORK_START, Math.min(WORK_END, h)) - WORK_START) / (WORK_END - WORK_START)) * dayWidth;
+      points.push({
+        x: baseX + offset,
+        count: e.count,
+        date: day.date,
+        isFirst: entryIdx === 0,
+        isLast: entryIdx === day.entries.length - 1,
+        time: e.time
+      });
+    });
+  });
+
+  // Y scale
+  const counts = points.map(p => p.count);
+  const minC = Math.min(...counts), maxC = Math.max(...counts);
+  const range = Math.max(1, maxC - minC);
+  const pad = range * 0.15;
+  const yMin = Math.max(0, minC - pad);
+  const yMax = maxC + pad;
+  const yScale = c => P.top + (1 - (c - yMin) / (yMax - yMin)) * innerH;
+  points.forEach(p => p.y = yScale(p.count));
+
+  const yTicks = niceTicks(yMin, yMax, 4);
+  const baseY = P.top + innerH;
+
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  svg += `<defs><linearGradient id="limeGradient" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a3e635" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+  </linearGradient></defs>`;
+
+  // Highlight current selected day
+  const currentIdx = allDays.findIndex(d => d.date === state.date);
+  if (currentIdx >= 0) {
+    const x = P.left + currentIdx * dayWidth;
+    svg += `<rect class="current-day-bg" x="${x.toFixed(1)}" y="${P.top}" width="${dayWidth.toFixed(1)}" height="${innerH.toFixed(1)}"/>`;
+  }
+
+  // Y grid + labels
+  yTicks.forEach(t => {
+    const y = yScale(t);
+    svg += `<line class="grid-line" x1="${P.left}" y1="${y.toFixed(1)}" x2="${W - P.right}" y2="${y.toFixed(1)}"/>`;
+    svg += `<text class="axis-label" x="${P.left - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${t}</text>`;
+  });
+
+  // X axis line
+  svg += `<line class="axis-line" x1="${P.left}" y1="${baseY}" x2="${W - P.right}" y2="${baseY}"/>`;
+
+  // Day separators + day labels
+  // Decide label step to avoid overcrowding
+  const labelStep = allDays.length <= 7 ? 1 : (allDays.length <= 14 ? 2 : Math.ceil(allDays.length / 7));
+  allDays.forEach((day, dayIdx) => {
+    const x = P.left + dayIdx * dayWidth;
+    const xCenter = x + dayWidth / 2;
+
+    if (dayIdx > 0) {
+      svg += `<line class="day-sep" x1="${x.toFixed(1)}" y1="${P.top}" x2="${x.toFixed(1)}" y2="${baseY}"/>`;
+    }
+
+    if (dayIdx % labelStep === 0 || dayIdx === allDays.length - 1) {
+      const d = new Date(day.date + 'T00:00:00');
+      const label = `${d.getDate()}/${d.getMonth() + 1}`;
+      const cls = day.date === today ? 'day-label is-today' : 'day-label';
+      svg += `<text class="${cls}" x="${xCenter.toFixed(1)}" y="${(baseY + 12).toFixed(1)}" text-anchor="middle">${label}</text>`;
+    }
+  });
+
+  // Now line (only if today is in the dataset)
+  const todayIdx = allDays.findIndex(d => d.date === today);
+  if (todayIdx >= 0) {
+    const baseX = P.left + todayIdx * dayWidth;
+    const nowH = Math.max(WORK_START, Math.min(WORK_END, hoursDecimal(state.now)));
+    const nowOffset = ((nowH - WORK_START) / (WORK_END - WORK_START)) * dayWidth;
+    const nowX = baseX + nowOffset;
+    svg += `<line class="now-line" x1="${nowX.toFixed(1)}" y1="${P.top}" x2="${nowX.toFixed(1)}" y2="${baseY}"/>`;
+  }
+
+  // Build path connecting all points across days
+  if (points.length >= 2) {
+    const linePath = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+    const lastPt = points[points.length - 1];
+    const firstPt = points[0];
+    const areaPath = linePath + ` L${lastPt.x.toFixed(1)},${baseY} L${firstPt.x.toFixed(1)},${baseY} Z`;
+    svg += `<path class="lime-area" d="${areaPath}"/>`;
+    svg += `<path class="lime-line" d="${linePath}"/>`;
+  }
+
+  // Dots — milestone dots (start/end of day) larger than mid-day dots
+  points.forEach(p => {
+    const isMilestone = p.isFirst || p.isLast;
+    const r = isMilestone ? 4 : 2.5;
+    const cls = isMilestone ? 'milestone-dot' : 'lime-dot';
+    svg += `<circle class="${cls}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}"/>`;
+  });
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function renderSpeedChart() {
+  const sorted = [...state.entries].sort((a,b) => a.time - b.time);
+  const data = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const a = sorted[i-1], b = sorted[i];
+    const dh = (b.time - a.time) / 3600000;
+    if (dh <= 0) continue;
+    const speed = (b.count - a.count) / dh;
+    data.push({ h: hoursDecimal(b.time), speed: Math.round(speed * 10) / 10 });
+  }
+
+  const W = 360, H = 150;
+  const P = { top: 12, right: 14, bottom: 22, left: 42 };
+  const innerW = W - P.left - P.right;
+  const innerH = H - P.top - P.bottom;
+
+  if (data.length === 0) {
+    return `<div class="chart-empty">Necesitas al menos 2 registros para ver la velocidad</div>`;
+  }
+
+  const xScale = h => P.left + ((h - WORK_START) / (WORK_END - WORK_START)) * innerW;
+  const speeds = data.map(d => d.speed);
+  const maxS = Math.max(...speeds);
+  const yMax = Math.max(10, maxS * 1.2);
+  const yMin = 0;
+  const yScale = s => P.top + (1 - (s - yMin) / (yMax - yMin)) * innerH;
+
+  const xTicks = [8, 11, 14, 17, 20];
+  const yTicks = niceTicks(yMin, yMax, 4);
+
+  const points = data.map(d => ({ x: xScale(d.h), y: yScale(d.speed) }));
+  const linePath = points.map((p,i) => (i===0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+
+  const stats = computeStats();
+  const baseY = P.top + innerH;
+
+  let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  yTicks.forEach(t => {
+    const y = yScale(t);
+    svg += `<line class="grid-line" x1="${P.left}" y1="${y.toFixed(1)}" x2="${W - P.right}" y2="${y.toFixed(1)}"/>`;
+    svg += `<text class="axis-label" x="${P.left - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${t}</text>`;
+  });
+  svg += `<line class="axis-line" x1="${P.left}" y1="${baseY}" x2="${W - P.right}" y2="${baseY}"/>`;
+  xTicks.forEach(t => {
+    const x = xScale(t);
+    svg += `<text class="axis-label" x="${x.toFixed(1)}" y="${(baseY + 14).toFixed(1)}" text-anchor="middle">${formatHourTick(t)}</text>`;
+  });
+  if (stats && stats.avgSpeed > 0) {
+    const avgY = yScale(stats.avgSpeed);
+    svg += `<line class="ref-line" x1="${P.left}" y1="${avgY.toFixed(1)}" x2="${W - P.right}" y2="${avgY.toFixed(1)}"/>`;
+    svg += `<text class="ref-label" x="${W - P.right - 4}" y="${(avgY - 3).toFixed(1)}" text-anchor="end">media</text>`;
+  }
+  svg += `<path class="cyan-line" d="${linePath}"/>`;
+  points.forEach(p => {
+    svg += `<circle class="cyan-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3"/>`;
+  });
+  svg += `</svg>`;
+  return svg;
+}
+
+// ─── Page render ────────────────────────────────────────
+function topHTML() {
+  const stats = computeStats();
+  const tier = speedTier(stats);
+  const isToday = state.date === todayStr();
+  const targetTs = new Date(state.date + 'T00:00:00').getTime();
+  const todayTs = new Date(todayStr() + 'T00:00:00').getTime();
+  const isPast = targetTs < todayTs;
+
+  const dispH = isToday ? hoursDecimal(state.now) : (isPast ? WORK_END : WORK_START);
+  const dayProgress = Math.max(0, Math.min(1, (dispH - WORK_START) / (WORK_END - WORK_START)));
+  const nowLabel = isToday ? formatHHMM(state.now) : (isPast ? '20:00' : '08:00');
+  const dateLabel = new Date(state.date + 'T00:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+
+  let html = '';
+
+  // Header: brand + actions
+  html += `
+    <div class="header">
+      <div class="brand-tag">// Producción</div>
+      <div class="header-actions">
+        ${!isToday ? `<button class="header-btn" data-action="go-today">Hoy</button>` : ''}
+        <button class="header-btn danger" data-action="reset-day">Reset</button>
+      </div>
+    </div>
+  `;
+
+  // Date switcher
+  html += `
+    <div class="date-row">
+      <button class="date-arrow" data-action="prev-day" aria-label="Día anterior">${ICONS.chevronLeft}</button>
+      <button class="date-display${isToday ? ' is-today' : ''}" data-action="open-date-picker">${escapeHTML(dateLabel)}</button>
+      <button class="date-arrow" data-action="next-day" aria-label="Día siguiente">${ICONS.chevronRight}</button>
+    </div>
+  `;
+
+  // Workday
+  html += `
+    <div class="workday">
+      <div class="workday-labels">
+        <span>08:00</span>
+        <span class="workday-now">${nowLabel}</span>
+        <span>20:00</span>
+      </div>
+      <div class="workday-bar">
+        <div class="workday-fill" style="width: ${(dayProgress*100).toFixed(1)}%"></div>
+      </div>
+    </div>
+  `;
+
+  // Counter
+  const pulseClass = state.pulse ? ' pulse-grow' : '';
+  html += `
+    <div class="counter-wrap${pulseClass}" id="counter">
+      <div class="counter-label">Contador</div>
+      <div class="counter-num display">${stats ? stats.count.toLocaleString('es-ES') : '0'}</div>
+  `;
+  if (stats) {
+    html += `
+      <div class="counter-meta">
+        <div class="counter-meta-item">
+          <span class="meta-up">↑</span>
+          <span class="made-num">${stats.made}</span>
+          <span class="meta-tag">hechos</span>
+        </div>
+        ${isToday ? `
+          <div class="counter-meta-divider"></div>
+          <div class="counter-meta-item">
+            ${ICONS.target}
+            <span class="target-num">${stats.predicted.toLocaleString('es-ES')}</span>
+            <span class="meta-tag">@20h</span>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+  html += `</div>`;
+
+  // Stats
+  html += `
+    <div class="stats">
+      <div class="stat-box cyan${tier===2 ? ' highlight' : ''}">
+        <div class="stat-label">${ICONS.zap}VEL ACTUAL</div>
+        <div class="stat-value">${stats ? Math.round(stats.lastSpeed) : '—'}</div>
+        <div class="stat-unit">ud/h</div>
+      </div>
+      <div class="stat-box lime">
+        <div class="stat-label">${ICONS.trending}VEL MEDIA</div>
+        <div class="stat-value">${stats ? Math.round(stats.avgSpeed) : '—'}</div>
+        <div class="stat-unit">ud/h</div>
+      </div>
+      <div class="stat-box amber">
+        <div class="stat-label">${ICONS.clock}T / UD</div>
+        <div class="stat-value">${formatSecPerUnit(stats?.secPerUnit)}</div>
+        <div class="stat-unit">&nbsp;</div>
+      </div>
+    </div>
+  `;
+
+  return html;
+}
+
+function middleHTML() {
+  const sorted = [...state.entries].sort((a,b) => a.time - b.time);
+  const sortedDesc = [...state.entries].sort((a,b) => b.time - a.time);
+  const isToday = state.date === todayStr();
+
+  let html = '';
+
+  // Iniciar jornada CTA — only when viewing today and today has no entries
+  if (isToday && state.entries.length === 0) {
+    const prevCount = findPrevDayLastCount();
+    if (prevCount !== null) {
+      html += `
+        <div class="start-workday">
+          <div class="start-workday-tag">// Nueva jornada</div>
+          <div class="start-workday-title">Iniciar jornada</div>
+          <div class="start-workday-sub">Continuar desde <b>${prevCount.toLocaleString('es-ES')}</b></div>
+          <button class="start-workday-btn" data-action="start-workday">${ICONS.play}<span>Empezar</span></button>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="start-workday">
+          <div class="start-workday-tag">// Sin datos previos</div>
+          <div class="start-workday-title">Primer día</div>
+          <div class="start-workday-sub">Introduce abajo el contador inicial de la máquina</div>
+        </div>
+      `;
+    }
+  }
+
+  // Cumulative chart
+  html += `
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title lime">Acumulado</span>
+        <span class="chart-subtitle">Histórico por día</span>
+      </div>
+      ${renderCumulativeChart()}
+    </div>
+  `;
+
+  // Speed chart
+  html += `
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title cyan">Velocidad</span>
+        <span class="chart-subtitle">Unidades / hora · día seleccionado</span>
+      </div>
+      ${renderSpeedChart()}
+    </div>
+  `;
+
+  // History
+  html += `
+    <div class="history-section">
+      <div class="history-header">
+        <div class="history-label">${ICONS.activity}<span>Registros</span></div>
+        <span class="history-hint">${state.entries.length} · TAP para borrar</span>
+      </div>
+  `;
+  if (state.entries.length === 0) {
+    html += `<div class="history-empty">Sin registros · Introduce el primer contador abajo</div>`;
+  } else {
+    html += `<div class="history-list">`;
+    sortedDesc.forEach(e => {
+      const realIdx = sorted.findIndex(x => x.time === e.time);
+      const prev = realIdx > 0 ? sorted[realIdx - 1] : null;
+      const delta = prev ? e.count - prev.count : 0;
+      const dt = prev ? (e.time - prev.time) / 60000 : 0;
+      const speed = dt > 0 ? (delta / dt) * 60 : 0;
+      const deltaClass = delta > 0 ? 'delta-pos' : 'delta-zero';
+      html += `
+        <button class="history-item" data-action="remove-entry" data-time="${e.time}">
+          <div class="history-left">
+            <div class="history-time">${formatHHMM(e.time)}</div>
+            <div class="history-count">${e.count.toLocaleString('es-ES')}</div>
+            ${prev ? `<div class="history-delta"><span class="${deltaClass}">+${delta}</span><span class="delta-sep"> · ${Math.round(speed)} ud/h</span></div>` : ''}
+          </div>
+          <span class="history-trash">${ICONS.trash}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+  html += `</div>`;
+
+  // CSV import / export
+  html += `
+    <div class="data-actions">
+      <button class="data-btn" data-action="export-csv">${ICONS.download}<span>Exportar</span></button>
+      <button class="data-btn" data-action="import-csv">${ICONS.upload}<span>Importar</span></button>
+    </div>
+  `;
+
+  return html;
+}
+
+function timeChipHTML() {
+  const isToday = state.date === todayStr();
+  if (!state.editTime) {
+    return `
+      <button class="time-chip" data-action="edit-time">
+        ${ICONS.clock}
+        <span>Hora: <span class="now-label">${isToday ? 'ahora' : '12:00'}</span></span>
+        <span class="edit-tag">· Editar</span>
+      </button>
+      <span></span>
+    `;
+  }
+  return `
+    <div class="time-editor">
+      ${ICONS.clock}
+      <input class="time-input" id="hhInput" type="text" inputmode="numeric" maxlength="2" placeholder="HH" value="${state.customH}">
+      <span class="time-sep">:</span>
+      <input class="time-input" id="mmInput" type="text" inputmode="numeric" maxlength="2" placeholder="MM" value="${state.customM}">
+      <button class="time-cancel" data-action="cancel-time">${isToday ? 'Volver a ahora' : 'Cerrar'}</button>
+    </div>
+    <span></span>
+  `;
+}
+
+// ─── Render ─────────────────────────────────────────────
+function render() {
+  document.getElementById('topInner').innerHTML = topHTML();
+  document.getElementById('page').innerHTML = middleHTML();
+  document.getElementById('time-chip-row').innerHTML = timeChipHTML();
+  attachTimeEditorHandlers();
+  updateInputState();
+  adjustLayout();
+}
+
+function adjustLayout() {
+  const top = document.getElementById('topFixed');
+  if (!top) return;
+  // Reserve space at top so the scrollable area starts below the fixed header
+  document.body.style.paddingTop = top.offsetHeight + 'px';
+}
+
+function updateInputState() {
+  const input = document.getElementById('numInput');
+  const btn = document.getElementById('submitBtn');
+  const stats = computeStats();
+  input.placeholder = stats ? `Anterior: ${stats.count}` : 'Contador inicial...';
+  const has = !!input.value.trim();
+  btn.disabled = !has;
+  btn.classList.toggle('active', has);
+}
+
+function attachTimeEditorHandlers() {
+  if (!state.editTime) return;
+  const hh = document.getElementById('hhInput');
+  const mm = document.getElementById('mmInput');
+  if (hh) {
+    hh.addEventListener('input', (e) => {
+      state.customH = e.target.value.replace(/\D/g, '').slice(0, 2);
+      e.target.value = state.customH;
+    });
+  }
+  if (mm) {
+    mm.addEventListener('input', (e) => {
+      state.customM = e.target.value.replace(/\D/g, '').slice(0, 2);
+      e.target.value = state.customM;
+    });
+  }
+}
+
+// ─── Actions ────────────────────────────────────────────
+function submit() {
+  const input = document.getElementById('numInput');
+  const n = parseInt(input.value.replace(/\D/g, ''), 10);
+  if (isNaN(n) || n < 0) return;
+
+  const isToday = state.date === todayStr();
+  let ts = null;
+
+  if (state.editTime) {
+    const hh = parseInt(state.customH, 10);
+    const mm = parseInt(state.customM, 10);
+    if (!isNaN(hh) && !isNaN(mm) && hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+      ts = buildTimestamp(state.date, hh, mm);
+    }
+  }
+  if (ts === null) {
+    ts = isToday ? Date.now() : buildTimestamp(state.date, 12, 0);
+  }
+
+  state.entries = [...state.entries, { count: n, time: ts }].sort((a,b) => a.time - b.time);
+  persist();
+  input.value = '';
+
+  if (isToday) {
+    // Reset to "ahora"
+    state.editTime = false;
+    state.customH = '';
+    state.customM = '';
+  } else {
+    // Stay in time editor for fast successive backfill entries
+    state.editTime = true;
+    const d = new Date(ts);
+    state.customH = String(d.getHours()).padStart(2, '0');
+    state.customM = String(d.getMinutes()).padStart(2, '0');
+  }
+
+  state.pulse = true;
+  if (navigator.vibrate) navigator.vibrate(25);
+  render();
+  setTimeout(() => {
+    state.pulse = false;
+    const c = document.getElementById('counter');
+    if (c) c.classList.remove('pulse-grow');
+  }, 600);
+}
+
+async function removeEntry(time) {
+  const ok = await confirmModal('¿Borrar este registro?', 'Borrar');
+  if (!ok) return;
+  state.entries = state.entries.filter(e => e.time !== time);
+  persist();
+  render();
+}
+
+async function resetDay() {
+  const ok = await confirmModal('¿Borrar todos los datos de este día?', 'Borrar todo');
+  if (!ok) return;
+  state.entries = [];
+  persist();
+  render();
+}
+
+function openTimeEditor() {
+  if (!state.customH || !state.customM) {
+    const d = new Date();
+    state.customH = String(d.getHours()).padStart(2, '0');
+    state.customM = String(d.getMinutes()).padStart(2, '0');
+  }
+  state.editTime = true;
+  render();
+}
+
+function cancelTimeEditor() {
+  state.editTime = false;
+  state.customH = '';
+  state.customM = '';
+  render();
+}
+
+// ─── Day navigation ─────────────────────────────────────
+function changeDate(newDate) {
+  if (!newDate || newDate === state.date) return;
+  state.date = newDate;
+  document.getElementById('numInput').value = '';
+  if (newDate === todayStr()) {
+    state.editTime = false;
+    state.customH = '';
+    state.customM = '';
+  } else {
+    // Open time editor with noon default for backfill
+    state.editTime = true;
+    state.customH = '12';
+    state.customM = '00';
+  }
+  loadEntries();
+  state.now = Date.now();
+  render();
+}
+
+function shiftDay(delta) {
+  const d = new Date(state.date + 'T00:00:00');
+  d.setDate(d.getDate() + delta);
+  changeDate(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+}
+
+function goToday() { changeDate(todayStr()); }
+
+function openDatePicker() {
+  const inp = document.getElementById('datePicker');
+  inp.value = state.date;
+  if (typeof inp.showPicker === 'function') {
+    try { inp.showPicker(); return; } catch (e) { /* fallback */ }
+  }
+  inp.focus();
+  inp.click();
+}
+
+// ─── Start workday ──────────────────────────────────────
+function startWorkday() {
+  const prevCount = findPrevDayLastCount();
+  if (prevCount === null) {
+    document.getElementById('numInput').focus();
+    return;
+  }
+  const now = new Date();
+  let ts;
+  if (state.date === todayStr() && now.getHours() >= WORK_START && now.getHours() < WORK_END) {
+    ts = Date.now();
+  } else {
+    ts = buildTimestamp(state.date, WORK_START, 0);
+  }
+  state.entries = [...state.entries, { count: prevCount, time: ts }].sort((a,b) => a.time - b.time);
+  persist();
+  state.pulse = true;
+  if (navigator.vibrate) navigator.vibrate(40);
+  render();
+  setTimeout(() => {
+    state.pulse = false;
+    const c = document.getElementById('counter');
+    if (c) c.classList.remove('pulse-grow');
+  }, 600);
+}
+
+// ─── CSV export / import ────────────────────────────────
+function exportCSV() {
+  const allDays = getAllDays();
+  // Include current in-memory state in case it differs from storage
+  if (state.entries.length > 0) {
+    const idx = allDays.findIndex(d => d.date === state.date);
+    const sortedEntries = state.entries.slice().sort((a,b) => a.time - b.time);
+    if (idx >= 0) allDays[idx] = { date: state.date, entries: sortedEntries };
+    else { allDays.push({ date: state.date, entries: sortedEntries }); allDays.sort((a,b) => a.date.localeCompare(b.date)); }
+  }
+  if (allDays.length === 0) {
+    infoModal('No hay datos que exportar.');
+    return;
+  }
+
+  let csv = 'date,time,count\n';
+  allDays.forEach(day => {
+    day.entries.forEach(e => {
+      const d = new Date(e.time);
+      const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const time = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      csv += `${date},${time},${e.count}\n`;
+    });
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `produccion-${todayStr()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 200);
+}
+
+function triggerImportCSV() {
+  document.getElementById('csvInput').click();
+}
+
+async function handleCSVFile(file) {
+  if (!file) return;
+  let text;
+  try {
+    text = await file.text();
+  } catch (e) {
+    await infoModal('No se ha podido leer el archivo.');
+    return;
+  }
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (lines.length === 0) {
+    await infoModal('El archivo está vacío.');
+    return;
+  }
+  // Skip header if it doesn't start with a digit
+  const startIdx = /^\s*\d/.test(lines[0]) ? 0 : 1;
+
+  const byDate = {};
+  let parsed = 0, skipped = 0;
+  for (let i = startIdx; i < lines.length; i++) {
+    const parts = lines[i].split(',').map(s => s.trim());
+    if (parts.length < 3) { skipped++; continue; }
+    const date = parts[0];
+    const time = parts[1];
+    const count = parseInt(parts[2], 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{1,2}:\d{2}$/.test(time) || isNaN(count)) {
+      skipped++; continue;
+    }
+    const [hh, mm] = time.split(':').map(s => parseInt(s, 10));
+    if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) { skipped++; continue; }
+    const ts = buildTimestamp(date, hh, mm);
+    if (!byDate[date]) byDate[date] = [];
+    byDate[date].push({ count, time: ts });
+    parsed++;
+  }
+
+  if (parsed === 0) {
+    await infoModal('No se ha encontrado ningún registro válido en el archivo.');
+    return;
+  }
+
+  const dayCount = Object.keys(byDate).length;
+  const ok = await confirmModal(
+    `Importar ${parsed} registros de ${dayCount} ${dayCount === 1 ? 'día' : 'días'}? Sustituye los datos existentes para esos días.`,
+    'Importar'
+  );
+  if (!ok) return;
+
+  for (const date in byDate) {
+    const sorted = byDate[date].sort((a,b) => a.time - b.time);
+    try {
+      localStorage.setItem(`day:${date}`, JSON.stringify(sorted));
+    } catch (e) { /* quota */ }
+  }
+
+  // Reload current day state
+  loadEntries();
+  render();
+}
+
+// ─── Modal ──────────────────────────────────────────────
+let _modalResolve = null;
+
+function confirmModal(message, confirmLabel, options) {
+  options = options || {};
+  return new Promise(resolve => {
+    document.getElementById('modalMsg').textContent = message;
+    const confirmBtn = document.querySelector('#modalOverlay .modal-confirm');
+    const cancelBtn = document.querySelector('#modalOverlay .modal-cancel');
+    confirmBtn.textContent = confirmLabel || 'Confirmar';
+    confirmBtn.classList.toggle('non-destructive', options.destructive === false);
+    cancelBtn.style.display = options.singleButton ? 'none' : '';
+    document.getElementById('modalOverlay').hidden = false;
+    _modalResolve = resolve;
+  });
+}
+
+function infoModal(message) {
+  return confirmModal(message, 'OK', { destructive: false, singleButton: true });
+}
+
+function closeModal(result) {
+  document.getElementById('modalOverlay').hidden = true;
+  const r = _modalResolve;
+  _modalResolve = null;
+  if (r) r(result);
+}
+
+// ─── Event delegation ───────────────────────────────────
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+  switch (action) {
+    case 'reset-day': resetDay(); break;
+    case 'edit-time': openTimeEditor(); break;
+    case 'cancel-time': cancelTimeEditor(); break;
+    case 'remove-entry':
+      removeEntry(parseInt(target.dataset.time, 10));
+      break;
+    case 'prev-day': shiftDay(-1); break;
+    case 'next-day': shiftDay(1); break;
+    case 'go-today': goToday(); break;
+    case 'open-date-picker': openDatePicker(); break;
+    case 'start-workday': startWorkday(); break;
+    case 'export-csv': exportCSV(); break;
+    case 'import-csv': triggerImportCSV(); break;
+    case 'modal-confirm': closeModal(true); break;
+    case 'modal-cancel': closeModal(false); break;
+  }
+});
+
+// Close modal when tapping outside the dialog
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') closeModal(false);
+});
+
+// Date picker change
+document.getElementById('datePicker').addEventListener('change', (e) => {
+  if (e.target.value) changeDate(e.target.value);
+});
+
+// CSV file input
+document.getElementById('csvInput').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (file) handleCSVFile(file);
+  e.target.value = ''; // allow re-importing same file
+});
+
+document.getElementById('numInput').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '');
+  updateInputState();
+});
+document.getElementById('numInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submit();
+});
+document.getElementById('submitBtn').addEventListener('click', submit);
+
+// ─── Live tick (every 30s) ──────────────────────────────
+let _lastKnownToday = todayStr();
+setInterval(() => {
+  const today = todayStr();
+  if (today !== _lastKnownToday) {
+    // Midnight crossed — only auto-follow if user was on what was today
+    if (state.date === _lastKnownToday) {
+      state.date = today;
+      loadEntries();
+    }
+    _lastKnownToday = today;
+  }
+  state.now = Date.now();
+  render();
+}, 30000);
+
+// Re-adjust on window resize and font loading
+window.addEventListener('resize', adjustLayout);
+window.addEventListener('orientationchange', () => setTimeout(adjustLayout, 100));
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(adjustLayout);
+}
+if (typeof ResizeObserver !== 'undefined') {
+  const ro = new ResizeObserver(adjustLayout);
+  ro.observe(document.getElementById('topFixed'));
+}
+
+// ─── Init ───────────────────────────────────────────────
+loadEntries();
+render();
+</script>
+
+</body>
+</html>
